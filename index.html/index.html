@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story</title>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #faf5ff;
+            color: #4a2c82;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        
+        .page {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        
+        #page1 {
+            background: linear-gradient(135deg, #f3e7ff 0%, #e2c4ff 100%);
+        }
+        
+        #page2 {
+            background: linear-gradient(135deg, #e2c4ff 0%, #c99aff 100%);
+            display: none;
+        }
+        
+        #response-page {
+            background: linear-gradient(135deg, #c99aff 0%, #9a5aff 100%);
+            display: none;
+        }
+        
+        .photo-frame {
+            width: 80%;
+            max-width: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(74, 44, 130, 0.3);
+            margin-bottom: 30px;
+            border: 8px solid white;
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            display: block;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background-color: #7b3ae8;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(123, 58, 232, 0.4);
+        }
+        
+        .btn:hover {
+            background-color: #6323c7;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(123, 58, 232, 0.6);
+        }
+        
+        .btn-yes {
+            background-color: #ff4d8d;
+            margin-right: 15px;
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+        }
+        
+        .btn-yes:hover {
+            background-color: #e6337a;
+            box-shadow: 0 8px 20px rgba(255, 77, 141, 0.6);
+        }
+        
+        .btn-no {
+            background-color: #a18fff;
+            box-shadow: 0 5px 15px rgba(161, 143, 255, 0.4);
+        }
+        
+        .btn-no:hover {
+            background-color: #8a7aff;
+            box-shadow: 0 8px 20px rgba(161, 143, 255, 0.6);
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .loading {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .loading-text {
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .memory-scroll {
+            max-height: 40vh;
+            overflow-y: auto;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            scrollbar-width: none;
+        }
+        
+        .memory-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .memory-item {
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .memory-item:nth-child(1) { animation-delay: 0.3s; }
+        .memory-item:nth-child(2) { animation-delay: 0.6s; }
+        .memory-item:nth-child(3) { animation-delay: 0.9s; }
+        .memory-item:nth-child(4) { animation-delay: 1.2s; }
+        
+        .question {
+            font-size: 2rem;
+            margin: 40px 0;
+            font-weight: 700;
+            opacity: 0;
+            animation: fadeIn 0.8s 1.5s forwards;
+        }
+        
+        .final-response {
+            font-size: 1.8rem;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        
+        .final-subtext {
+            font-size: 1.2rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-yes {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: The Moment -->
+    <div class="page" id="page1">
+        <div class="photo-frame">
+            <!-- Replace with your actual image path -->
+            <img src=zoe.jpg alt="Zoey in the purple and white dress">
+        </div>
+        <h1>"I still don't know which is more stunning... you or this dress."</h1>
+        <p>But I do know one thing—this was the moment I started falling for you.</p>
+        <button class="btn" id="cta-btn">Click to see how far we can go together 💜</button>
+    </div>
+    
+    <!-- Page 2: The Question -->
+    <div class="page" id="page2">
+        <div class="memory-scroll">
+            <div class="memory-item">
+                <p>You in that purple and white dress from @bdave_lux...</p>
+            </div>
+            <div class="memory-item">
+                <p>Our talks about baggy jeans and corporate glam...</p>
+            </div>
+            <div class="memory-item">
+                <p>Even your "Yes please" voice notes...</p>
+            </div>
+            <div class="memory-item">
+                <p>Every little thing added up to this moment.</p>
+            </div>
+        </div>
+        
+        <div class="question">Zoey, will you be my girlfriend?</div>
+        
+        <div class="btn-container">
+            <button class="btn btn-yes" id="yes-btn">YES 💜</button>
+            <button class="btn btn-no" id="no-btn">Let's stay friends 🙈</button>
+        </div>
+    </div>
+    
+    <!-- Response Page -->
+    <div class="page" id="response-page">
+        <div class="loading" id="loading">
+            <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_6ehrmabx.json" background="transparent" speed="1" style="width: 200px; height: 200px;" loop autoplay></lottie-player>
+            <div class="loading-text">Sending your answer 💌</div>
+        </div>
+        
+        <div id="response-yes" style="display: none;">
+            <div class="final-response">Best. Answer. Ever. 💃</div>
+            <p class="final-subtext">You just made me the happiest man alive ❤️!</p>
+        </div>
+        
+        <div id="response-no" style="display: none;">
+            <div class="final-response">I get it… saying “yes” is a big step.</div>
+            <p class="final-subtext">But look at how far we’ve come… from a simple dress compliment to this.😉</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        let ctaBtn = document.getElementById('cta-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const responsePage = document.getElementById('response-page');
+        const loading = document.getElementById('loading');
+        const responseYes = document.getElementById('response-yes');
+        const responseNo = document.getElementById('response-no');
+        
+        // Replace with your actual Formspree endpoint
+        const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnnnwvld"; // Example endpoint
+        
+        // Navigation
+        ctaBtn.addEventListener('click', () => {
+            page1.style.display = 'none';
+            page2.style.display = 'flex';
+        });
+        
+        // Handle answer submission
+        function handleAnswer(answer) {
+            page2.style.display = 'none';
+            responsePage.style.display = 'flex';
+            loading.style.display = 'flex';
+            
+            // Send to Formspree
+            fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    answer: answer,
+                    timestamp: new Date().toLocaleString()
+                })
+            })
+            .then(response => {
+                // Show response after 3 seconds (simulating send time)
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    if (answer === 'YES') {
+                        responseYes.style.display = 'block';
+                    } else {
+                        responseNo.style.display = 'block';
+                    }
+                }, 3000);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loading.style.display = 'none';
+                responseNo.style.display = 'block';
+                document.querySelector('.final-response').textContent = "Oops! Something went wrong";
+                document.querySelector('.final-subtext').textContent = "But my feelings are still the same 💜";
+            });
+        }
+        
+        yesBtn.addEventListener('click', () => handleAnswer('YES'));
+        noBtn.addEventListener('click', () => handleAnswer('NO'));
+    </script>
+</body>
+</html>
